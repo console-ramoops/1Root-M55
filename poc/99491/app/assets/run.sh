@@ -30,7 +30,12 @@ if [ ! -f "$D/ksu_module.bin" ]; then
   exit 1
 fi
 
-export CVE99491_MODULE="$D/ksu_module.bin"
+# M55 (5.10) port: cred-only mode. The pinned 6.12 OneSU module cannot
+# load on this kernel, so do not export CVE99491_MODULE (that would
+# re-enable the module path); CVE99491_CREDONLY makes the endgame skip
+# module materialization. ko-syms.txt/ksu_module.bin remain staged
+# assets for compatibility but are unused in this mode.
+export CVE99491_CREDONLY=1
 export CVE99491_SYMS="$D/ko-syms.txt"
 export CVE99491_KSUD_STAGE="$D/ksud"
 

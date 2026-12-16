@@ -536,6 +536,10 @@ int ksu_materialize(void)
     char *patch_av[7];
 
     s26u_profile_init();
+    if (getenv("CVE99491_CREDONLY")) {
+        printf("[ksu] credonly: skipping 6.12 module materialize (no 5.10 module staged)\n");
+        return 0;
+    }
     if (uname(&u) != 0) {
         printf("[-] uname failed\n");
         return -1;
@@ -864,6 +868,11 @@ int ksu_load_module_child(void)
 
 int ksu_finish(void)
 {
+    if (getenv("CVE99491_CREDONLY")) {
+        printf("[ksu] credonly: no KernelSU module for 5.10/M55 yet; cred patch is the result\n");
+        printf("ROOT CREDONLY DONE\n");
+        return 0;
+    }
     long dl = now_ms() + 20000L;
     char out[512];
     int ok = 0;
