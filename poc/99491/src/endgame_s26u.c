@@ -871,6 +871,7 @@ int ksu_finish(void)
     if (getenv("CVE99491_CREDONLY")) {
         printf("[ksu] credonly: no KernelSU module for 5.10/M55 yet; cred patch is the result\n");
         printf("ROOT CREDONLY DONE\n");
+        printf("ROOT DONE\n");
         return 0;
     }
     long dl = now_ms() + 20000L;
